@@ -1,0 +1,11 @@
+name: bing-agent
+infra:
+  provider: "bicep"
+  path: "azure"
+  module: "main"
+hooks:
+  postprovision:
+    shell: pwsh
+    run: ./scripts/postprovision.ps1
+    interactive: true
+    continueOnError: false
